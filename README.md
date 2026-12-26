@@ -33,6 +33,12 @@ It offers only the sample pitch and sample policy, with the promise list fixed.
 To record them, run the app once with `DEMO_MODE=0`, `CACHE_RESPONSES=1` and `CACHE_DIR=samples/replay`. Choose the sample pitch and sample policy, and leave the ticked promises unchanged.
 Record again after changing a prompt or `data/claims.yaml`.
 
+## Accuracy
+
+On 30 hand-written claim and clause pairs (21 English, 5 Hindi, 4 Tamil), the judging step gave the expected verdict on 28 and sent the other 2 to "Check this yourself". None was wrongly marked Backed.
+The prompt was changed after testing on some of the first 15 cases, and was not changed after the last 15 were written.
+This does not measure transcription, finding the right clause, or performance on real policies.
+
 ## Limits
 
 - It checks the promises in `data/claims.yaml`, not figures such as "12% a year".

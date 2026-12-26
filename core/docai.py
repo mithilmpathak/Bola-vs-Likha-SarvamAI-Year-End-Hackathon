@@ -72,7 +72,9 @@ def parse_policy(pdf: bytes, language: str = "en-IN", timeout: int = 300) -> Pol
             time.sleep(2)
         if status.status in {"failed", "rejected"}:
             raise RuntimeError(f"Document AI could not read the policy: {status.error or status.status}")
-        return api.get_results(job.job_id).model_dump(mode="json")
+        result = api.get_results(job.job_id).model_dump(mode="json")
+        # Keep only the pages: the rest includes a signed link to the uploaded policy.
+        return {"documents": [{"pages": d.get("pages")} for d in result.get("documents") or []]}
 
     return to_policy(cached("docai", [language, pdf], call), page_count(pdf))
 

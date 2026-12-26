@@ -1,0 +1,458 @@
+{
+ "documents": [
+  {
+   "pages": [
+    {
+     "page_num": 1,
+     "status": "completed",
+     "image_width": 2481,
+     "image_height": 3508,
+     "blocks": [
+      {
+       "block_id": "p1-b1",
+       "text": "Policy Schedule",
+       "layout_tag": "section-title",
+       "reading_order": 1,
+       "coordinates": {
+        "x1": 319.0,
+        "y1": 336.0,
+        "x2": 907.0,
+        "y2": 417.0
+       },
+       "bbox_norm": [
+        0.12857718661829906,
+        0.09578107183580388,
+        0.3655783958081419,
+        0.11887115165336375
+       ]
+      },
+      {
+       "block_id": "p1-b2",
+       "text": "Insurer: Namuna Life Insurance (fictional). Plan: Namuna Wealth Plus, a unit-linked life insurance plan.",
+       "layout_tag": "paragraph",
+       "reading_order": 2,
+       "coordinates": {
+        "x1": 314.0,
+        "y1": 520.0,
+        "x2": 2090.0,
+        "y2": 646.0
+       },
+       "bbox_norm": [
+        0.12656187021362353,
+        0.14823261117445838,
+        0.8424022571543732,
+        0.18415051311288483
+       ]
+      },
+      {
+       "block_id": "p1-b3",
+       "text": "Policy number: SPECIMEN-0001. Policy term: 15 years. Premium payment term: 10 years.",
+       "layout_tag": "paragraph",
+       "reading_order": 3,
+       "coordinates": {
+        "x1": 314.0,
+        "y1": 727.0,
+        "x2": 2042.0,
+        "y2": 852.0
+       },
+       "bbox_norm": [
+        0.12656187021362353,
+        0.2072405929304447,
+        0.8230552196694881,
+        0.24287343215507412
+       ]
+      },
+      {
+       "block_id": "p1-b4",
+       "text": "Annual premium: Rs 1,00,000, payable every year for the full premium payment term. Sum assured: Rs 10,00,000.",
+       "layout_tag": "paragraph",
+       "reading_order": 4,
+       "coordinates": {
+        "x1": 313.0,
+        "y1": 937.0,
+        "x2": 2162.0,
+        "y2": 1060.0
+       },
+       "bbox_norm": [
+        0.12615880693268844,
+        0.2671037628278221,
+        0.8714228133817009,
+        0.30216647662485746
+       ]
+      },
+      {
+       "block_id": "p1-b5",
+       "text": "This is a contract of life insurance. It is not a bank deposit and is not guaranteed by any bank.",
+       "layout_tag": "paragraph",
+       "reading_order": 5,
+       "coordinates": {
+        "x1": 315.0,
+        "y1": 1145.0,
+        "x2": 2102.0,
+        "y2": 1267.0
+       },
+       "bbox_norm": [
+        0.12696493349455865,
+        0.32639680729760545,
+        0.8472390165255945,
+        0.3611744583808438
+       ]
+      },
+      {
+       "block_id": "p1-b6",
+       "text": "FICTIONAL SPECIMEN - NOT A REAL POLICY - Page 1",
+       "layout_tag": "footer",
+       "reading_order": 6,
+       "coordinates": {
+        "x1": 807.0,
+        "y1": 3358.0,
+        "x2": 1664.0,
+        "y2": 3400.0
+       },
+       "bbox_norm": [
+        0.3252720677146312,
+        0.9572405929304447,
+        0.6706972994760177,
+        0.9692132269099202
+       ]
+      }
+     ],
+     "rotation_cw": 0
+    },
+    {
+     "page_num": 2,
+     "status": "completed",
+     "image_width": 2481,
+     "image_height": 3508,
+     "blocks": [
+      {
+       "block_id": "p2-b1",
+       "text": "Part A: Investment and Returns",
+       "layout_tag": "section-title",
+       "reading_order": 1,
+       "coordinates": {
+        "x1": 317.0,
+        "y1": 339.0,
+        "x2": 1451.0,
+        "y2": 413.0
+       },
+       "bbox_norm": [
+        0.12777106005642885,
+        0.09663625997719498,
+        0.58484482063684,
+        0.1177309007981756
+       ]
+      },
+      {
+       "block_id": "p2-b2",
+       "text": "A1. Premiums, after charges, are invested in the unit-linked funds chosen by the policyholder.",
+       "layout_tag": "paragraph",
+       "reading_order": 2,
+       "coordinates": {
+        "x1": 314.0,
+        "y1": 522.0,
+        "x2": 1957.0,
+        "y2": 645.0
+       },
+       "bbox_norm": [
+        0.12656187021362353,
+        0.14880273660205245,
+        0.7887948407900041,
+        0.1838654503990878
+       ]
+      },
+      {
+       "block_id": "p2-b3",
+       "text": "A2. The value of units may rise or fall with the capital markets. The investment risk is borne by the policyholder.",
+       "layout_tag": "paragraph",
+       "reading_order": 3,
+       "coordinates": {
+        "x1": 313.0,
+        "y1": 729.0,
+        "x2": 2046.0,
+        "y2": 853.0
+       },
+       "bbox_norm": [
+        0.12615880693268844,
+        0.20781071835803877,
+        0.8246674727932285,
+        0.24315849486887114
+       ]
+      },
+      {
+       "block_id": "p2-b4",
+       "text": "A3. Returns under this policy are not guaranteed. Illustrated rates of 4% and 8% are examples only and are not the upper or lower limits of what may be paid.",
+       "layout_tag": "paragraph",
+       "reading_order": 4,
+       "coordinates": {
+        "x1": 314.0,
+        "y1": 938.0,
+        "x2": 2034.0,
+        "y2": 1063.0
+       },
+       "bbox_norm": [
+        0.12656187021362353,
+        0.26738882554161914,
+        0.8198307134220073,
+        0.3030216647662486
+       ]
+      },
+      {
+       "block_id": "p2-b5",
+       "text": "A4. A premium allocation charge of 5% applies in the first year and 3% in years two to five. A fund management charge of 1.35% a year is deducted from the fund value.",
+       "layout_tag": "paragraph",
+       "reading_order": 5,
+       "coordinates": {
+        "x1": 312.0,
+        "y1": 1147.0,
+        "x2": 2158.0,
+        "y2": 1272.0
+       },
+       "bbox_norm": [
+        0.12575574365175332,
+        0.32696693272519955,
+        0.8698105602579606,
+        0.36259977194982895
+       ]
+      },
+      {
+       "block_id": "p2-b6",
+       "text": "FICTIONAL SPECIMEN - NOT A REAL POLICY - Page 2",
+       "layout_tag": "footer",
+       "reading_order": 6,
+       "coordinates": {
+        "x1": 807.0,
+        "y1": 3358.0,
+        "x2": 1666.0,
+        "y2": 3398.0
+       },
+       "bbox_norm": [
+        0.3252720677146312,
+        0.9572405929304447,
+        0.6715034260378879,
+        0.9686431014823261
+       ]
+      }
+     ],
+     "rotation_cw": 0
+    },
+    {
+     "page_num": 3,
+     "status": "completed",
+     "image_width": 2481,
+     "image_height": 3508,
+     "blocks": [
+      {
+       "block_id": "p3-b1",
+       "text": "Part B: Withdrawal and Surrender",
+       "layout_tag": "section-title",
+       "reading_order": 1,
+       "coordinates": {
+        "x1": 318.0,
+        "y1": 337.0,
+        "x2": 1532.0,
+        "y2": 414.0
+       },
+       "bbox_norm": [
+        0.12817412333736397,
+        0.09606613454960092,
+        0.6174929463925837,
+        0.11801596351197263
+       ]
+      },
+      {
+       "block_id": "p3-b2",
+       "text": "B1. There is a lock-in period of five years from the policy start date. No withdrawal or surrender amount is payable during the lock-in period.",
+       "layout_tag": "paragraph",
+       "reading_order": 2,
+       "coordinates": {
+        "x1": 314.0,
+        "y1": 521.0,
+        "x2": 2044.0,
+        "y2": 646.0
+       },
+       "bbox_norm": [
+        0.12656187021362353,
+        0.1485176738882554,
+        0.8238613462313583,
+        0.18415051311288483
+       ]
+      },
+      {
+       "block_id": "p3-b3",
+       "text": "B2. If the policy is surrendered in the lock-in period, the fund value less a discontinuance charge moves to the Discontinued Policy Fund and is paid only after the lock-in period ends.",
+       "layout_tag": "paragraph",
+       "reading_order": 3,
+       "coordinates": {
+        "x1": 313.0,
+        "y1": 729.0,
+        "x2": 2124.0,
+        "y2": 917.0
+       },
+       "bbox_norm": [
+        0.12615880693268844,
+        0.20781071835803877,
+        0.8561064087061668,
+        0.2614025085518814
+       ]
+      },
+      {
+       "block_id": "p3-b4",
+       "text": "B3. After the lock-in period, partial withdrawals of at least Rs 10,000 are allowed twice in a policy year.",
+       "layout_tag": "paragraph",
+       "reading_order": 4,
+       "coordinates": {
+        "x1": 315.0,
+        "y1": 1004.0,
+        "x2": 2158.0,
+        "y2": 1131.0
+       },
+       "bbox_norm": [
+        0.12696493349455865,
+        0.2862029646522235,
+        0.8698105602579606,
+        0.322405929304447
+       ]
+      },
+      {
+       "block_id": "p3-b5",
+       "text": "B4. If premiums stop before the end of the premium payment term, the sum assured is reduced in proportion to the premiums paid.",
+       "layout_tag": "paragraph",
+       "reading_order": 5,
+       "coordinates": {
+        "x1": 314.0,
+        "y1": 1211.0,
+        "x2": 2082.0,
+        "y2": 1338.0
+       },
+       "bbox_norm": [
+        0.12656187021362353,
+        0.3452109464082098,
+        0.8391777509068924,
+        0.3814139110604333
+       ]
+      },
+      {
+       "block_id": "p3-b6",
+       "text": "FICTIONAL SPECIMEN - NOT A REAL POLICY - Page 3",
+       "layout_tag": "footer",
+       "reading_order": 6,
+       "coordinates": {
+        "x1": 808.0,
+        "y1": 3358.0,
+        "x2": 1671.0,
+        "y2": 3400.0
+       },
+       "bbox_norm": [
+        0.32567513099556633,
+        0.9572405929304447,
+        0.6735187424425635,
+        0.9692132269099202
+       ]
+      }
+     ],
+     "rotation_cw": 0
+    },
+    {
+     "page_num": 4,
+     "status": "completed",
+     "image_width": 2481,
+     "image_height": 3508,
+     "blocks": [
+      {
+       "block_id": "p4-b1",
+       "text": "Part C: Death Benefit and Your Rights",
+       "layout_tag": "section-title",
+       "reading_order": 1,
+       "coordinates": {
+        "x1": 318.0,
+        "y1": 336.0,
+        "x2": 1682.0,
+        "y2": 417.0
+       },
+       "bbox_norm": [
+        0.12817412333736397,
+        0.09578107183580388,
+        0.6779524385328497,
+        0.11887115165336375
+       ]
+      },
+      {
+       "block_id": "p4-b2",
+       "text": "C1. On death of the life assured during the policy term, the higher of the sum assured and the fund value is paid to the nominee.",
+       "layout_tag": "paragraph",
+       "reading_order": 2,
+       "coordinates": {
+        "x1": 311.0,
+        "y1": 520.0,
+        "x2": 2150.0,
+        "y2": 646.0
+       },
+       "bbox_norm": [
+        0.12535268037081823,
+        0.14823261117445838,
+        0.8665860540104796,
+        0.18415051311288483
+       ]
+      },
+      {
+       "block_id": "p4-b3",
+       "text": "C2. If death is by suicide within 12 months of the policy start date, only the fund value is paid.",
+       "layout_tag": "paragraph",
+       "reading_order": 3,
+       "coordinates": {
+        "x1": 313.0,
+        "y1": 727.0,
+        "x2": 2108.0,
+        "y2": 852.0
+       },
+       "bbox_norm": [
+        0.12615880693268844,
+        0.2072405929304447,
+        0.8496573962112052,
+        0.24287343215507412
+       ]
+      },
+      {
+       "block_id": "p4-b4",
+       "text": "C3. Free-look period: the policyholder may return this policy within 30 days of receiving it if they disagree with its terms. The premium is refunded after deduction of risk premium, medical examination costs and stamp duty.",
+       "layout_tag": "paragraph",
+       "reading_order": 4,
+       "coordinates": {
+        "x1": 314.0,
+        "y1": 937.0,
+        "x2": 2166.0,
+        "y2": 1131.0
+       },
+       "bbox_norm": [
+        0.12656187021362353,
+        0.2671037628278221,
+        0.8730350665054414,
+        0.322405929304447
+       ]
+      },
+      {
+       "block_id": "p4-b5",
+       "text": "FICTIONAL SPECIMEN - NOT A REAL POLICY - Page 4",
+       "layout_tag": "footer",
+       "reading_order": 5,
+       "coordinates": {
+        "x1": 807.0,
+        "y1": 3358.0,
+        "x2": 1670.0,
+        "y2": 3400.0
+       },
+       "bbox_norm": [
+        0.3252720677146312,
+        0.9572405929304447,
+        0.6731156791616284,
+        0.9692132269099202
+       ]
+      }
+     ],
+     "rotation_cw": 0
+    }
+   ]
+  }
+ ]
+}

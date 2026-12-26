@@ -1,0 +1,50 @@
+{
+ "guaranteed_returns": {
+  "type": "noul",
+  "noul": 0.9356421232223511
+ },
+ "withdraw_anytime": {
+  "type": "noul",
+  "noul": 0.9649037718772888
+ },
+ "no_surrender_loss": {
+  "type": "noul",
+  "noul": 0.8860134482383728
+ },
+ "pay_once": {
+  "type": "noul",
+  "noul": 0.2536522448062897
+ },
+ "short_payment_term": {
+  "type": "noul",
+  "noul": 0.2187560498714447
+ },
+ "like_fixed_deposit": {
+  "type": "noul",
+  "noul": 0.9278305768966675
+ },
+ "no_market_risk": {
+  "type": "noul",
+  "noul": 0.9717018604278564
+ },
+ "no_charges": {
+  "type": "noul",
+  "noul": 0.2966192364692688
+ },
+ "loan_mandatory": {
+  "type": "noul",
+  "noul": 0.05170220136642456
+ },
+ "all_deaths_covered": {
+  "type": "noul",
+  "noul": 0.15404364466667175
+ },
+ "tax_free": {
+  "type": "noul",
+  "noul": 0.2322094738483429
+ },
+ "bonus_assured": {
+  "type": "noul",
+  "noul": 0.3290901184082031
+ }
+}

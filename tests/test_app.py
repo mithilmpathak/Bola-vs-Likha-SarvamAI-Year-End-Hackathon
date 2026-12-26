@@ -50,3 +50,18 @@ def test_sample_pitch(monkeypatch, demo):
     assert not at.exception and not at.error
     assert heard == [(ROOT / "samples/pitch_full.wav").read_bytes()]
     assert at.multiselect[0].disabled == (demo == "1")
+
+
+def test_demo_mode_with_the_committed_responses(monkeypatch):
+    """Fails if a prompt, claim or sample changes without recording samples/replay again."""
+    monkeypatch.setenv("DEMO_MODE", "1")
+    at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30).run()
+    at.button[0].click().run()
+    at.button[1].click().run()
+    assert not at.exception and not at.error
+    assert sum("Contradicted" in m.value for m in at.markdown) == 5
+
+
+def test_committed_responses_hold_no_links():
+    for f in (ROOT / "samples/replay").glob("*.json"):
+        assert "http" not in f.read_text(encoding="utf-8")

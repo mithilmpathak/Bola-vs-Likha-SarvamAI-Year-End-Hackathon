@@ -41,7 +41,7 @@ def transcribe_recording(name: str, audio: bytes) -> str:
                 raise RuntimeError(f"Transcription failed: {reason}")
             out = Path(tmp) / "out"
             job.download_outputs(str(out))
-            return json.loads(next(out.glob("*.json")).read_text(encoding="utf-8"))
+            # Speaker labels can be wrong, so they are dropped here and never affect a verdict.
+            return {"transcript": json.loads(next(out.glob("*.json")).read_text(encoding="utf-8"))["transcript"]}
 
-    # Speaker labels stay in the saved response but never affect a verdict.
     return cached("stt-batch", [MODEL, MODE, audio], call)["transcript"]

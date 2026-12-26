@@ -1,0 +1,122 @@
+{
+ "guaranteed_returns__b010": {
+  "type": "choice",
+  "choice": "contradicts",
+  "confidence": 0.936939924955368,
+  "probabilities": {
+   "supports": 0.018534725531935692,
+   "contradicts": 0.9579599499702454,
+   "silent": 0.02350528910756111
+  }
+ },
+ "guaranteed_returns__b010__context": {
+  "type": "choice",
+  "choice": "contradicts",
+  "confidence": 0.9489661455154419,
+  "probabilities": {
+   "supports": 0.016853468492627144,
+   "contradicts": 0.9659774303436279,
+   "silent": 0.017169099301099777
+  }
+ },
+ "guaranteed_returns__b009": {
+  "type": "choice",
+  "choice": "contradicts",
+  "confidence": 0.9375131130218506,
+  "probabilities": {
+   "supports": 0.017529362812638283,
+   "contradicts": 0.9583420753479004,
+   "silent": 0.024128565564751625
+  }
+ },
+ "guaranteed_returns__b009__context": {
+  "type": "choice",
+  "choice": "contradicts",
+  "confidence": 0.9529291987419128,
+  "probabilities": {
+   "supports": 0.015626441687345505,
+   "contradicts": 0.9686194658279419,
+   "silent": 0.01575404964387417
+  }
+ },
+ "withdraw_anytime__b014": {
+  "type": "choice",
+  "choice": "contradicts",
+  "confidence": 0.9422884285449982,
+  "probabilities": {
+   "supports": 0.0183681882917881,
+   "contradicts": 0.9615256190299988,
+   "silent": 0.020106205716729164
+  }
+ },
+ "withdraw_anytime__b014__context": {
+  "type": "choice",
+  "choice": "contradicts",
+  "confidence": 0.9494709372520447,
+  "probabilities": {
+   "supports": 0.015542221255600452,
+   "contradicts": 0.9663139581680298,
+   "silent": 0.018143819645047188
+  }
+ },
+ "no_surrender_loss__b015": {
+  "type": "choice",
+  "choice": "contradicts",
+  "confidence": 0.9263781905174255,
+  "probabilities": {
+   "supports": 0.018493909388780594,
+   "contradicts": 0.9509187936782837,
+   "silent": 0.030587296932935715
+  }
+ },
+ "no_surrender_loss__b015__context": {
+  "type": "choice",
+  "choice": "contradicts",
+  "confidence": 0.946080893278122,
+  "probabilities": {
+   "supports": 0.015911653637886047,
+   "contradicts": 0.9640539288520813,
+   "silent": 0.020034419372677803
+  }
+ },
+ "like_fixed_deposit__b005": {
+  "type": "choice",
+  "choice": "contradicts",
+  "confidence": 0.931257039308548,
+  "probabilities": {
+   "supports": 0.017702780663967133,
+   "contradicts": 0.954171359539032,
+   "silent": 0.028125837445259094
+  }
+ },
+ "like_fixed_deposit__b005__context": {
+  "type": "choice",
+  "choice": "contradicts",
+  "confidence": 0.9410601556301117,
+  "probabilities": {
+   "supports": 0.01768910326063633,
+   "contradicts": 0.9607067704200745,
+   "silent": 0.021604133769869804
+  }
+ },
+ "no_market_risk__b009": {
+  "type": "choice",
+  "choice": "contradicts",
+  "confidence": 0.9326017200946808,
+  "probabilities": {
+   "supports": 0.01694568805396557,
+   "contradicts": 0.9550678133964539,
+   "silent": 0.02798650786280632
+  }
+ },
+ "no_market_risk__b009__context": {
+  "type": "choice",
+  "choice": "contradicts",
+  "confidence": 0.9490993618965149,
+  "probabilities": {
+   "supports": 0.016516154631972313,
+   "contradicts": 0.9660662412643433,
+   "silent": 0.017417673021554947
+  }
+ }
+}
