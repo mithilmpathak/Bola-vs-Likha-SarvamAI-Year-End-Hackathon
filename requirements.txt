@@ -1,0 +1,6 @@
+sarvamai==0.1.52
+streamlit==1.69.0
+pillow==13.0.0
+pypdfium2==5.16.0
+pyyaml==6.0.5
+python-dotenv==1.2.4

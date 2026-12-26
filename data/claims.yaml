@@ -1,0 +1,37 @@
+# Promises we check. `promise` is what Prism sees; `label` is what the buyer sees.
+- id: guaranteed_returns
+  label: Returns are guaranteed
+  promise: The returns or maturity amount are guaranteed.
+- id: withdraw_anytime
+  label: You can take your money out at any time
+  promise: The buyer can withdraw their money at any time.
+- id: no_surrender_loss
+  label: You lose nothing if you stop early
+  promise: Surrendering the policy early returns all the money paid, with no loss or charge.
+- id: pay_once
+  label: You pay only once
+  promise: Only one premium has to be paid, with no further yearly premiums.
+- id: short_payment_term
+  label: You can stop paying after a few years and keep full benefits
+  promise: The buyer can stop paying premiums after a few years and still keep the full benefits.
+- id: like_fixed_deposit
+  label: It is the same as a fixed deposit
+  promise: This product is a bank fixed deposit, or works just like one.
+- id: no_market_risk
+  label: There is no market risk
+  promise: The money is not exposed to market risk.
+- id: no_charges
+  label: There are no charges
+  promise: No fees or charges are deducted from the money paid.
+- id: loan_mandatory
+  label: You must buy this to get your loan or locker
+  promise: Buying this policy is compulsory to get a loan, locker or other bank service.
+- id: all_deaths_covered
+  label: Death is covered in every case from day one
+  promise: The full death benefit is paid for any cause of death from the first day.
+- id: tax_free
+  label: The payout is always tax-free
+  promise: The maturity payout is always completely tax-free.
+- id: bonus_assured
+  label: A bonus is paid every year
+  promise: A bonus is certain to be added every year.

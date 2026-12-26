@@ -1,0 +1,15 @@
+{"claim": "guaranteed_returns", "clause": "Returns under this policy are not guaranteed.", "expected": "contradicts"}
+{"claim": "guaranteed_returns", "clause": "The Guaranteed Maturity Benefit of Rs 5,00,000 is payable on the maturity date, provided all premiums are paid.", "expected": "supports"}
+{"claim": "guaranteed_returns", "clause": "Illustrated rates of 4% and 8% are examples only.", "expected": "contradicts"}
+{"claim": "withdraw_anytime", "clause": "No withdrawal is payable during the lock-in period of five years.", "expected": "contradicts"}
+{"claim": "withdraw_anytime", "clause": "The policyholder may withdraw any part of the fund value at any time from the policy start date, without restriction.", "expected": "supports"}
+{"claim": "no_surrender_loss", "clause": "On surrender in the second year, 30% of total premiums paid is payable.", "expected": "contradicts"}
+{"claim": "pay_once", "clause": "Premium payment term: single. No further premium is payable.", "expected": "supports"}
+{"claim": "pay_once", "clause": "Annual premium payable every year for 10 years.", "expected": "contradicts"}
+{"claim": "no_market_risk", "clause": "The investment risk is borne by the policyholder.", "expected": "contradicts"}
+{"claim": "no_charges", "clause": "The nominee may be changed at any time by written request.", "expected": "silent"}
+{"claim": "all_deaths_covered", "clause": "If death is by suicide within 12 months, only the fund value is paid.", "expected": "contradicts"}
+{"claim": "bonus_assured", "clause": "Bonuses, if any, are declared at the discretion of the insurer.", "expected": "contradicts"}
+{"claim": "withdraw_anytime", "clause": "Part B: Withdrawal and Surrender", "after": "No withdrawal is payable during the lock-in period of five years.", "expected": "silent"}
+{"claim": "guaranteed_returns", "clause": "Section 4: Maturity Benefit", "after": "The Guaranteed Maturity Benefit of Rs 5,00,000 is payable on the maturity date, provided all premiums are paid.", "expected": "silent"}
+{"claim": "withdraw_anytime", "clause": "The policyholder may withdraw any part of the fund value at any time.", "after": "The above applies only after the lock-in period of five years has ended.", "expected": "check"}
