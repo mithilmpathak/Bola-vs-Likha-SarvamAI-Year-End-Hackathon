@@ -5,6 +5,8 @@ Each promise is marked Backed, Contradicted, Not found or Check this yourself, w
 
 Built on Sarvam's Saaras (speech), Document AI (policy text and boxes) and Prism (decisions).
 
+**[Try the demo](https://bola-vs-likha-sarvamai-year-end-hackathon-9y67adqds8rssyy6u6k2.streamlit.app/)**: it replays saved answers for a sample pitch and a fictional policy.
+
 ## Run
 
 Needs Python 3.11 and a Sarvam API key.
