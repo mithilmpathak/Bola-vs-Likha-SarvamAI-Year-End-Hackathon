@@ -1,6 +1,7 @@
+import pytest
 from streamlit.testing.v1 import AppTest
 
-from core import docai, prism
+from core import docai, prism, stt
 from core.config import ROOT
 from core.docai import Block, Policy
 
@@ -27,3 +28,25 @@ def test_full_flow(monkeypatch):
     at.button[1].click().run()
     assert not at.exception and not at.error
     assert any("Contradicted" in m.value for m in at.markdown)
+
+
+@pytest.mark.parametrize("demo", ["0", "1"])
+def test_sample_pitch(monkeypatch, demo):
+    monkeypatch.setenv("DEMO_MODE", demo)
+    heard = []
+    policy = Policy([Block("b001", 1, "x", None)], 4, [])
+    monkeypatch.setattr(docai, "parse_policy", lambda pdf, language: policy)
+    monkeypatch.setattr(stt, "transcribe_recording", lambda name, audio: heard.append(audio) or "the pitch")
+    monkeypatch.setattr(prism, "detect_promises", lambda told: {c.id: 1.0 for c in prism.load_claims()})
+
+    at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30).run()
+    if demo == "1":  # ready to go, and nothing that has no saved answer
+        assert at.radio[0].options == ["Use the sample pitch"] and at.checkbox[0].disabled
+    else:
+        at.radio[0].set_value("Use the sample pitch").run()
+        at.checkbox[0].check().run()
+    assert not at.selectbox and not at.button[0].disabled
+    at.button[0].click().run()
+    assert not at.exception and not at.error
+    assert heard == [(ROOT / "samples/pitch_full.wav").read_bytes()]
+    assert at.multiselect[0].disabled == (demo == "1")

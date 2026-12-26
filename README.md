@@ -29,7 +29,8 @@ streamlit run app.py
 ## Demo mode
 
 `DEMO_MODE=1` replays the responses in `samples/replay` and never calls the API.
-To record them, run the demo once with `CACHE_RESPONSES=1` and `CACHE_DIR=samples/replay`, using only the sample files.
+It offers only the sample pitch and sample policy, with the promise list fixed.
+To record them, run the app once with `DEMO_MODE=0`, `CACHE_RESPONSES=1` and `CACHE_DIR=samples/replay`. Choose the sample pitch and sample policy, and leave the ticked promises unchanged.
 Record again after changing a prompt or `data/claims.yaml`.
 
 ## Limits

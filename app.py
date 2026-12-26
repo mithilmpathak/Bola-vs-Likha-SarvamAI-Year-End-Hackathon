@@ -14,43 +14,52 @@ COLOURS = {
     prism.Verdict.CHECK: ("orange", "#dc6803"),
 }
 LANGUAGES = {"English": "en-IN", "Hindi": "hi-IN", "Tamil": "ta-IN"}
+TYPE, SPEAK, UPLOAD, SAMPLE = (
+    "Type it", "Speak (up to 30 seconds)", "Upload the pitch recording", "Use the sample pitch",
+)
+DEMO = flag("DEMO_MODE")  # only the sample files have saved responses, so offer nothing else
 
 st.set_page_config(page_title="Bola vs Likha", page_icon="🔎")
 st.title("Bola vs Likha")
 st.write("Check what you were told about a life insurance policy against what the policy says.")
-if flag("DEMO_MODE"):
-    st.info("Demo mode: these are saved responses being replayed, not live answers.")
+if DEMO:
+    st.info("Demo mode: these are saved responses to the sample files being replayed, not live answers.")
 
 st.header("1. What were you told?")
-way = st.radio("How do you want to tell us?", ["Type it", "Speak (up to 30 seconds)", "Upload the pitch recording"])
+way = st.radio("How do you want to tell us?", [SAMPLE] if DEMO else [TYPE, SPEAK, UPLOAD, SAMPLE])
 typed, audio = "", None
-if way == "Type it":
+if way == TYPE:
     typed = st.text_area("What the seller said, in any language")
-elif way.startswith("Speak"):
+elif way == SPEAK:
     audio = st.audio_input("Say what you were told")
+elif way == SAMPLE:
+    st.audio(str(ROOT / "samples/pitch_full.wav"))
+    st.caption("A staged sales pitch in an AI-generated voice.")
 else:
     audio = st.file_uploader("Recording", type=["wav", "mp3", "m4a", "ogg", "flac"])
-if way != "Upload the pitch recording":
+if way in (TYPE, SPEAK):
     st.caption("This is your own account. It is not proof of what was said.")
 
 st.header("2. Your policy")
-sample = st.checkbox("Use the fictional sample policy")
+sample = st.checkbox("Use the fictional sample policy", value=DEMO, disabled=DEMO)
 uploads = [] if sample else st.file_uploader(
     f"One PDF, or photos in page order (up to {MAX_PAGES} pages)",
     type=["pdf", "jpg", "jpeg", "png"], accept_multiple_files=True,
 )
-language = LANGUAGES[st.selectbox("Language of the policy", list(LANGUAGES))]
+language = "en-IN" if sample else LANGUAGES[st.selectbox("Language of the policy", list(LANGUAGES))]
 st.caption("Your files are sent to Sarvam AI to be read.")
 
 
 def get_words() -> str:
+    if way == SAMPLE:
+        return stt.transcribe_recording("pitch_full.wav", (ROOT / "samples/pitch_full.wav").read_bytes())
     if audio is None:
         return typed
-    read = stt.transcribe_note if way.startswith("Speak") else stt.transcribe_recording
+    read = stt.transcribe_note if way == SPEAK else stt.transcribe_recording
     return read(audio.name, audio.getvalue())
 
 
-if st.button("Read both", type="primary", disabled=not ((typed.strip() or audio) and (sample or uploads))):
+if st.button("Read both", type="primary", disabled=not ((typed.strip() or audio or way == SAMPLE) and (sample or uploads))):
     st.session_state.clear()
     try:
         with st.spinner("Reading. A long recording can take a few minutes."):
@@ -75,8 +84,11 @@ if "policy" in st.session_state:
     if not s.made:
         st.warning("We did not recognise a promise. Pick any that were made to you.")
     chosen = st.multiselect(
-        "Add or remove any we got wrong", prism.load_claims(), default=s.made, format_func=lambda c: c.label
+        "Add or remove any we got wrong", prism.load_claims(), default=s.made, format_func=lambda c: c.label,
+        disabled=DEMO,
     )
+    if DEMO:
+        st.caption("The list is fixed in demo mode.")
     if st.button("Check these against the policy", type="primary", disabled=not chosen):
         try:
             with st.spinner("Checking"):

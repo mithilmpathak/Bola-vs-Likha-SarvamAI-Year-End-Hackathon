@@ -202,3 +202,4 @@ def test_eval_cases_are_valid():
     for line in (ROOT / "eval/cases.jsonl").read_text(encoding="utf-8").splitlines():
         case = json.loads(line)
         assert case["claim"] in ids and case["expected"] in {"supports", "contradicts", "silent", "check"}
+        assert case["clause"].isascii() or case["english"]  # the English meaning, for reviewers
