@@ -19,7 +19,7 @@ TYPE, SPEAK, UPLOAD, SAMPLE = (
 )
 DEMO = flag("DEMO_MODE")  # only the sample files have saved responses, so offer nothing else
 
-st.set_page_config(page_title="Bola vs Likha", page_icon="🔎")
+st.set_page_config(page_title="Bola vs Likha", page_icon=":material/fact_check:")
 st.title("Bola vs Likha")
 st.write("Check what you were told about a life insurance policy against what the policy says.")
 if DEMO:
@@ -33,7 +33,7 @@ if way == TYPE:
 elif way == SPEAK:
     audio = st.audio_input("Say what you were told")
 elif way == SAMPLE:
-    st.audio(str(ROOT / "samples/pitch_full.wav"))
+    st.audio(str(ROOT / "samples/pitch_full.wav"), alt="Sample life insurance sales pitch recording")
     st.caption("A staged sales pitch in an AI-generated voice.")
 else:
     audio = st.file_uploader("Recording", type=["wav", "mp3", "m4a", "ogg", "flac"])
@@ -47,7 +47,13 @@ uploads = [] if sample else st.file_uploader(
     type=["pdf", "jpg", "jpeg", "png"], accept_multiple_files=True,
 )
 language = "en-IN" if sample else LANGUAGES[st.selectbox("Language of the policy", list(LANGUAGES))]
-st.caption("Your files are sent to Sarvam AI to be read.")
+if not DEMO:
+    st.caption("Your files are sent to Sarvam AI to be read.")
+
+
+@st.cache_data(max_entries=32, scope="session")  # policy pages must not outlive the visit
+def render_highlight(pdf: bytes, block: docai.Block, colour: str):
+    return highlight(pdf, block, colour)
 
 
 def get_words() -> str:
@@ -59,7 +65,12 @@ def get_words() -> str:
     return read(audio.name, audio.getvalue())
 
 
-if st.button("Read both", type="primary", disabled=not ((typed.strip() or audio or way == SAMPLE) and (sample or uploads))):
+if st.button(
+    "Read both",
+    type="primary",
+    icon=":material/search:",
+    disabled=not ((typed.strip() or audio or way == SAMPLE) and (sample or uploads)),
+):
     st.session_state.clear()
     try:
         with st.spinner("Reading. A long recording can take a few minutes."):
@@ -89,12 +100,43 @@ if "policy" in st.session_state:
     )
     if DEMO:
         st.caption("The list is fixed in demo mode.")
-    if st.button("Check these against the policy", type="primary", disabled=not chosen):
+    if st.button("Check these against the policy", type="primary", icon=":material/fact_check:", disabled=not chosen):
         try:
             with st.spinner("Checking"):
                 s.findings = prism.check(chosen, s.policy)
         except Exception as e:
             st.error(str(e))
+
+
+@st.fragment
+def cancellation_section():
+    s = st.session_state
+    st.header("5. What you can do")
+    received = st.date_input("When did you receive the policy?", value=None, max_value=date.today())
+    if received:
+        left = letter.days_left(received, date.today())
+        if left < 0:
+            st.warning("The 30-day free-look window has closed. You can still complain to the insurer.")
+        else:
+            st.metric("Days left to cancel", left, help=f"Last day: {letter.deadline(received):%d %B %Y}")
+            with st.container(horizontal=True):
+                who = st.text_input("Your name")
+                insurer = st.text_input("Insurer")
+                number = st.text_input("Policy number")
+            if who and insurer and number:
+                bad = [
+                    (f.claim.promise, max(f.evidence, key=lambda e: e.stance["contradicts"]).block.page)
+                    for f in s.findings if f.verdict is prism.Verdict.CONTRADICTED
+                ]
+                text = letter.cancellation_letter(letter.Details(who, insurer, number, received), bad, date.today())
+                st.text_area("Cancellation letter", text, height=380)
+                st.download_button(
+                    "Download letter",
+                    text,
+                    "cancellation-letter.txt",
+                    icon=":material/download:",
+                )
+
 
 if "findings" in st.session_state:
     s = st.session_state
@@ -108,27 +150,18 @@ if "findings" in st.session_state:
             if f.verdict is prism.Verdict.NOT_FOUND:
                 st.write("We found no clause about this. Ask the insurer to show it to you in writing.")
                 continue
-            for e in f.evidence:
-                with st.expander(f"Page {e.block.page}: {e.block.text[:90]}"):
-                    st.image(highlight(s.pdf, e.block, colour))
+            for i, e in enumerate(f.evidence):
+                exp = st.expander(
+                    f"Page {e.block.page}: {e.block.text[:90]}",
+                    key=f"ev_{f.claim.id}_{i}_{e.block.id}",
+                    on_change="rerun",
+                )
+                if exp.open:
+                    with exp:
+                        st.image(
+                            render_highlight(s.pdf, e.block, colour),
+                            alt=f"Page {e.block.page} highlighted with clause: {e.block.text[:80]}",
+                        )
 
-    st.header("5. What you can do")
-    received = st.date_input("When did you receive the policy?", value=None, max_value=date.today())
-    if received:
-        left = letter.days_left(received, date.today())
-        if left < 0:
-            st.warning("The 30-day free-look window has closed. You can still complain to the insurer.")
-        else:
-            st.metric("Days left to cancel", left, help=f"Last day: {letter.deadline(received):%d %B %Y}")
-            who = st.text_input("Your name")
-            insurer = st.text_input("Insurer")
-            number = st.text_input("Policy number")
-            if who and insurer and number:
-                bad = [
-                    (f.claim.promise, max(f.evidence, key=lambda e: e.stance["contradicts"]).block.page)
-                    for f in s.findings if f.verdict is prism.Verdict.CONTRADICTED
-                ]
-                text = letter.cancellation_letter(letter.Details(who, insurer, number, received), bad, date.today())
-                st.text_area("Cancellation letter", text, height=380)
-                st.download_button("Download letter", text, "cancellation-letter.txt")
+    cancellation_section()
 st.caption("This is not legal advice. Read the policy before you act.")
